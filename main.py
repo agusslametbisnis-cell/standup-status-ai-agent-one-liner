@@ -33,6 +33,9 @@ def main() -> int:
     text = ENTRY
     assert 1 <= len(text) <= 160, f"entry is {len(text)} chars, must be 1-160"
     assert text.strip(), "entry must not be only whitespace"
+    # One-liner gate: a single line, no links, no hashtags.
+    assert "\n" not in text, "entry must be a single line"
+    assert "http" not in text.lower() and "#" not in text, "no links or hashtags"
     last_error = None
     for path in candidates:
         try:
